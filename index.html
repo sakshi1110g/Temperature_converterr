@@ -1,0 +1,256 @@
+<html>
+<head>
+    <title>Temperature Converter</title>
+
+    <style>
+        *{
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:75vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#f5f3ff,#ede9fe,#faf5ff);
+}
+
+h1{
+    font-size:29px;
+    color:#6d28d9;
+    margin-bottom:20px;
+    text-shadow:1px 1px 10px rgba(109,40,217,0.15);
+}
+
+.fc{
+    width:90%;
+    max-width:420px;
+    background:#ffffff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(109,40,217,0.15);
+    transition:0.3s;
+    border:1px solid #ddd6fe;
+}
+
+.fc:hover{
+    transform:translateY(-4px);
+}
+
+input[type="number"]{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #c4b5fd;
+    outline:none;
+    font-size:18px;
+    margin-bottom:15px;
+    text-align:center;
+    background:#faf5ff;
+}
+
+input[type="number"]:focus{
+    border-color:#8b5cf6;
+    box-shadow:0 0 8px rgba(139,92,246,0.3);
+}
+
+.section{
+    margin:15px 0;
+    padding:10px;
+    background:#f5f3ff;
+    border-radius:12px;
+    border:1px solid #ddd6fe;
+}
+
+label{
+    font-size:16px;
+    margin-left:15px;
+    display:inline-block;
+    margin-top:5px;
+    text-align:center;
+    color:#5b21b6;
+}
+
+input[type="radio"],
+input[type="checkbox"]{
+    transform:scale(1.1);
+    margin-right:10px;
+    accent-color:#8b5cf6;
+}
+
+.btn-row{
+    display:flex;
+    gap:12px;
+    margin-top:15px;
+}
+
+.btn,
+.rebtn{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn{
+    background:#8b5cf6;
+    color:white;
+}
+
+.btn:hover{
+    background:#7c3aed;
+    transform:scale(1.03);
+}
+
+.rebtn{
+    background:#c084fc;
+    color:white;
+}
+
+.rebtn:hover{
+    background:#a855f7;
+    transform:scale(1.03);
+}
+
+.fc{
+    width:90%;
+    max-width:420px;
+    background:#ffffff;
+    padding:25px;
+    border-radius:20px;
+    border:2px solid #c4b5fd;
+    box-shadow:0 15px 35px rgba(109,40,217,0.15);
+    transition:0.3s;
+}
+
+#msg{
+    margin-top:20px;
+    padding:15px;
+    width:90%;
+    max-width:420px;
+    border:2px solid #c4b5fd;
+    border-radius:15px;
+    background:#faf5ff;
+    font-size:23px;
+    font-weight:bold;
+    color:#6d28d9;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(109,40,217,0.12);
+}
+        
+    </style>
+</head>
+
+<body>
+
+<h1>Temperature Converter</h1>
+
+<div class="fc">
+    <form onsubmit="convert()">
+
+        <input type="number" step="any" id="temp" placeholder="Enter Temperature Value" />
+
+        <div class="section">
+            <label>Select Input</label><br/>
+            <label><input type="radio" name="selected" id="c" checked/>Celsius</label>
+            <label><input type="radio" name="selected" id="f"/>Fahrenheit</label>
+            <label><input type="radio" name="selected" id="k"/>Kelvin</label>
+        </div>
+
+        <div class="section">
+            <label>Output</label><br/>
+            <label><input type="checkbox" id="cl"/>Celsius</label>
+            <label><input type="checkbox" id="fa"/>Fahrenheit</label>
+            <label><input type="checkbox" id="ke"/>Kelvin</label>
+        </div>
+
+        <!-- BUTTONS (UPDATED LAYOUT) -->
+        <div class="btn-row">
+            <input type="submit" class="btn" value="Convert" />
+            <input type="button" class="rebtn" value="Reset" onclick="resetForm()" />
+        </div>
+
+    </form>
+</div>
+
+<h2 id="msg"></h2>
+
+<script>
+function convert()
+{
+    event.preventDefault();
+
+    let temp = document.getElementById("temp");
+    let selcel = document.getElementById("c");
+    let selfah = document.getElementById("f");
+    let selkel = document.getElementById("k");
+    let concel = document.getElementById("cl");
+    let confah = document.getElementById("fa");
+    let conkel = document.getElementById("ke");
+    let msg = document.getElementById("msg");
+
+    if (temp.value === "")
+    {
+        alert("Please Enter Temperature Value");
+        msg.innerHTML = "";
+        temp.focus();
+        return;
+    }
+
+    if(!concel.checked && !confah.checked && !conkel.checked)
+    {
+        alert("Please Select Atleast One Conversion");
+        msg.innerHTML = "";
+        return;
+    }
+
+    let tv = parseFloat(temp.value);
+    let ans = "";
+
+    if(selcel.checked)
+    {
+        if(concel.checked) ans += tv + "°C = " + tv + "°C<br/>";
+        if(confah.checked) ans += tv + "°C = " + ((tv * 9/5) + 32).toFixed(2) + "°F<br/>";
+        if(conkel.checked) ans += tv + "°C = " + (tv + 273.15).toFixed(2) + " K<br/>";
+    }
+
+    if(selfah.checked)
+    {
+        if(concel.checked) ans += tv + "°F = " + ((tv - 32) * 5/9).toFixed(2) + "°C<br/>";
+        if(confah.checked) ans += tv + "°F = " + tv + "°F<br/>";
+        if(conkel.checked) ans += tv + "°F = " + ((tv - 32) * 5/9 + 273.15).toFixed(2) + " K<br/>";
+    }
+
+    if(selkel.checked)
+    {
+        if(concel.checked) ans += tv + " K = " + (tv - 273.15).toFixed(2) + "°C<br/>";
+        if(confah.checked) ans += tv + " K = " + ((tv - 273.15) * 9/5 + 32).toFixed(2) + "°F<br/>";
+        if(conkel.checked) ans += tv + " K = " + tv + " K<br/>";
+    }
+
+    msg.innerHTML = ans;
+}
+
+function resetForm()
+{
+    document.getElementById("temp").value = "";
+    document.getElementById("c").checked = true;
+    document.getElementById("f").checked = false;
+    document.getElementById("k").checked = false;
+
+    document.getElementById("cl").checked = false;
+    document.getElementById("fa").checked = false;
+    document.getElementById("ke").checked = false;
+
+    document.getElementById("msg").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
